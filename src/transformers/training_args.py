@@ -1462,6 +1462,9 @@ class TrainingArguments:
                     if accelerator is not None and accelerator.type == "tpu":
                         device = torch.device("tpu:0")
                         self._n_gpu = 1
+                        # TorchTPU rounds float32 matmul inputs to bfloat16 by default ("medium").
+                        # Use full float32, which is the default on CUDA.
+                        torch.set_float32_matmul_precision("highest")
         else:
             # Here, we'll use torch.distributed.
             # Initializes the distributed backend which will take care of synchronizing nodes/GPUs
