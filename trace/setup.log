@@ -14,6 +14,18 @@ Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
 ssh: connect to host 10.206.0.3 port 22: Operation timed out
 
 Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host 10.206.0.3 port 22: Operation timed out
+
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host 10.206.0.3 port 22: Operation timed out
+
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host 10.206.0.3 port 22: Operation timed out
+
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host 10.206.0.3 port 22: Operation timed out
+
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
 
 ##### 2026-12-29T020013Z_tpu_look
 === 2026-12-29T02:00:16Z [tpu] STEP: hostname; python3 --version; ls /usr/bin/python3*; which uv; df -h / | tail -1; nproc; free -g | sed -n 2p; ls ~
@@ -254,3 +266,225 @@ Failing command: /home/huisun/biglittledecoder/venv/bin/python3
 
 ##### 2026-12-29T020425Z_tpu_download_retry
 === 2026-12-29T02:04:27Z [tpu] STEP: download checkpoints, tokenizer, dataset
+/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+=== 2026-12-29T02:07:01Z [tpu] EXIT 143
+2.5G	/home/huisun/biglittledecoder/hf
+
+##### 2026-12-29T020446Z_gpu_look
+/usr/bin/python3.10
+biglittledecoder
+bitfit
+cola
+flora
+gpu_setup.sh
+gpu_setup2.sh
+req_common.txt
+runs
+sparseadapter
+venv_cola
+wandb_history.py
+/home/huisun/biglittledecoder/venv/bin/python
+/home/huisun/bitfit/venv/bin/python
+/home/huisun/flora/venv/bin/python
+/home/huisun/sparseadapter/venv/bin/python
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'ensurepip'
+/usr/bin/nvidia-smi
+
+##### 2026-12-29T020507Z_gpu_setup2
+=== 2026-12-29T02:05:09Z [gpu] STEP: nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv; python3 --version; df -h / | tail -1
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 580.196.07
+Python 3.10.12
+/dev/root       146G   47G   99G  33% /
+=== 2026-12-29T02:05:09Z [gpu] EXIT 0
+=== 2026-12-29T02:05:09Z [gpu] STEP: python3 -m pip install -q --user uv && rm -rf /home/huisun/biglittledecoder/venv && python3 -m uv venv -q --seed --python 3.10 /home/huisun/biglittledecoder/venv
+/usr/bin/python3: No module named pip
+=== 2026-12-29T02:05:09Z [gpu] EXIT 1
+
+##### 2026-12-29T020509Z_gpu_download
+=== 2026-12-29T02:05:10Z [gpu] STEP: download checkpoints, tokenizer, dataset
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'transformers'
+=== 2026-12-29T02:05:10Z [gpu] EXIT 1
+du: cannot access '/home/huisun/biglittledecoder/hf': No such file or directory
+
+##### 2026-12-29T020536Z_gpu_setup3
+=== 2026-12-29T02:05:38Z [gpu] STEP: nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv; python3 --version; df -h / | tail -1
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 580.196.07
+Python 3.10.12
+/dev/root       146G   47G   99G  33% /
+=== 2026-12-29T02:05:38Z [gpu] EXIT 0
+=== 2026-12-29T02:05:38Z [gpu] STEP: curl -LsSf https://astral.sh/uv/install.sh | UV_INSTALL_DIR=/home/huisun/biglittledecoder/uvbin UV_NO_MODIFY_PATH=1 sh && rm -rf /home/huisun/biglittledecoder/venv && /home/huisun/biglittledecoder/uvbin/uv venv -q --seed --python 3.10 /home/huisun/biglittledecoder/venv
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /home/huisun/biglittledecoder/uvbin
+  uv
+  uvx
+everything's installed!
+=== 2026-12-29T02:05:39Z [gpu] EXIT 0
+=== 2026-12-29T02:05:39Z [gpu] STEP: /home/huisun/biglittledecoder/venv/bin/pip install -q torch==1.12.1+cu116 --extra-index-url https://download.pytorch.org/whl/cu116
+=== 2026-12-29T02:06:43Z [gpu] EXIT 0
+=== 2026-12-29T02:06:43Z [gpu] STEP: /home/huisun/biglittledecoder/venv/bin/pip install -q numpy==1.26.4 pyarrow==17.0.0 datasets==2.17.1 evaluate==0.4.1 sacrebleu==1.5.1 'protobuf<=3.20.2' sentencepiece accelerate==0.15.0 py7zr huggingface-hub==0.23.4 'setuptools<70' -e /home/huisun/biglittledecoder/repo
+  /tmp/pip-build-env-4_cg1awe/overlay/lib/python3.10/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: Apache Software License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  /tmp/pip-build-env-4_cg1awe/overlay/lib/python3.10/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: Apache Software License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  /tmp/pip-build-env-4_cg1awe/overlay/lib/python3.10/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: Apache Software License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+=== 2026-12-29T02:07:23Z [gpu] EXIT 0
+=== 2026-12-29T02:07:23Z [gpu] STEP: /home/huisun/biglittledecoder/venv/bin/pip check
+No broken requirements found.
+=== 2026-12-29T02:07:23Z [gpu] EXIT 0
+=== 2026-12-29T02:07:23Z [gpu] STEP: /home/huisun/biglittledecoder/venv/bin/python -c 'import torch, transformers; print(torch.__version__, transformers.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))'
+1.12.1+cu116 4.25.0.dev0 True NVIDIA L4
+=== 2026-12-29T02:07:25Z [gpu] EXIT 0
+
+##### 2026-12-29T020658Z_tpu_download_fast
+=== 2026-12-29T02:07:03Z [tpu] STEP: download checkpoints, tokenizer, dataset
+/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/datasets/load.py:1454: FutureWarning: The repository for iwslt2017 contains custom code which must be executed to correctly load the dataset. You can inspect the repository content at https://hf.co/datasets/iwslt2017
+You can avoid this message in future by passing the argument `trust_remote_code=True`.
+Passing `trust_remote_code=True` will be mandatory to load this dataset from the next major release of `datasets`.
+  warnings.warn(
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-small-iwslt2017-de-en-bild-aligned/snapshots/eae0f583ff7a4a41d1fa7454fa866b4be63bb340/config.json
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-small-iwslt2017-de-en-bild-aligned/snapshots/eae0f583ff7a4a41d1fa7454fa866b4be63bb340/pytorch_model.bin
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-large-iwslt2017-de-en/snapshots/3ab942ed82e3f107f9b47166ebe5def40d4c6387/config.json
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-large-iwslt2017-de-en/snapshots/3ab942ed82e3f107f9b47166ebe5def40d4c6387/pytorch_model.bin
+tokenizer 250100
+DatasetDict({
+    train: Dataset({
+        features: ['translation'],
+        num_rows: 206112
+    })
+    test: Dataset({
+        features: ['translation'],
+        num_rows: 8079
+    })
+    validation: Dataset({
+        features: ['translation'],
+        num_rows: 888
+    })
+})
+Traceback (most recent call last):
+  File "/home/huisun/biglittledecoder/repo/src/transformers/utils/import_utils.py", line 1076, in _get_module
+    return importlib.import_module("." + module_name, self.__name__)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/huisun/biglittledecoder/repo/src/transformers/pipelines/__init__.py", line 36, in <module>
+    from ..models.auto.tokenization_auto import TOKENIZER_MAPPING, AutoTokenizer
+  File "/home/huisun/biglittledecoder/repo/src/transformers/models/auto/tokenization_auto.py", line 27, in <module>
+    from ...tokenization_utils_fast import PreTrainedTokenizerFast
+  File "/home/huisun/biglittledecoder/repo/src/transformers/tokenization_utils_fast.py", line 25, in <module>
+    import tokenizers.pre_tokenizers as pre_tokenizers_fast
+ModuleNotFoundError: No module named 'tokenizers'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/evaluate/__init__.py", line 29, in <module>
+    from .evaluation_suite import EvaluationSuite
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/evaluate/evaluation_suite/__init__.py", line 10, in <module>
+    from ..evaluator import evaluator
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/evaluate/evaluator/__init__.py", line 27, in <module>
+    from .audio_classification import AudioClassificationEvaluator
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/evaluate/evaluator/audio_classification.py", line 23, in <module>
+    from .base import EVALUATOR_COMPUTE_RETURN_DOCSTRING, EVALUTOR_COMPUTE_START_DOCSTRING, Evaluator
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/evaluate/evaluator/base.py", line 34, in <module>
+    from transformers import Pipeline, pipeline
+  File "<frozen importlib._bootstrap>", line 1412, in _handle_fromlist
+  File "/home/huisun/biglittledecoder/repo/src/transformers/utils/import_utils.py", line 1066, in __getattr__
+    module = self._get_module(self._class_to_module[name])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/repo/src/transformers/utils/import_utils.py", line 1078, in _get_module
+    raise RuntimeError(
+RuntimeError: Failed to import transformers.pipelines because of the following error (look up to see its traceback):
+No module named 'tokenizers'
+=== 2026-12-29T02:08:11Z [tpu] EXIT 1
+5.9G	/home/huisun/biglittledecoder/hf
+
+##### 2026-12-29T020725Z_gpu_download2
+=== 2026-12-29T02:07:27Z [gpu] STEP: download checkpoints, tokenizer, dataset
+/home/huisun/biglittledecoder/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/home/huisun/biglittledecoder/venv/lib/python3.10/site-packages/datasets/load.py:1454: FutureWarning: The repository for iwslt2017 contains custom code which must be executed to correctly load the dataset. You can inspect the repository content at https://hf.co/datasets/iwslt2017
+You can avoid this message in future by passing the argument `trust_remote_code=True`.
+Passing `trust_remote_code=True` will be mandatory to load this dataset from the next major release of `datasets`.
+  warnings.warn(
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-small-iwslt2017-de-en-bild-aligned/snapshots/eae0f583ff7a4a41d1fa7454fa866b4be63bb340/config.json
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-small-iwslt2017-de-en-bild-aligned/snapshots/eae0f583ff7a4a41d1fa7454fa866b4be63bb340/pytorch_model.bin
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-large-iwslt2017-de-en/snapshots/3ab942ed82e3f107f9b47166ebe5def40d4c6387/config.json
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-large-iwslt2017-de-en/snapshots/3ab942ed82e3f107f9b47166ebe5def40d4c6387/pytorch_model.bin
+tokenizer 250100
+DatasetDict({
+    train: Dataset({
+        features: ['translation'],
+        num_rows: 206112
+    })
+    test: Dataset({
+        features: ['translation'],
+        num_rows: 8079
+    })
+    validation: Dataset({
+        features: ['translation'],
+        num_rows: 888
+    })
+})
+100.00000000000004
+=== 2026-12-29T02:08:24Z [gpu] EXIT 0
+5.9G	/home/huisun/biglittledecoder/hf
+
+##### 2026-12-29T020835Z_tpu_setup_tokenizers
+=== 2026-12-29T02:08:37Z [tpu] STEP: pip install tokenizers==0.15.2
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+transformers 4.25.0.dev0 requires tokenizers!=0.11.3,<0.14,>=0.11.1, but you have tokenizers 0.15.2 which is incompatible.
+transformers 4.25.0.dev0 has requirement tokenizers!=0.11.3,<0.14,>=0.11.1, but you have tokenizers 0.15.2.
+huggingface-hub         0.23.4
+tokenizers              0.15.2
+=== 2026-12-29T02:08:39Z [tpu] EXIT 0
