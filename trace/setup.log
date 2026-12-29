@@ -26,6 +26,12 @@ Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
 ssh: connect to host 10.206.0.3 port 22: Operation timed out
 
 Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host 10.206.0.3 port 22: Operation timed out
+
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host 10.206.0.3 port 22: Operation timed out
+
+ERROR: (gcloud.compute.tpus.tpu-vm.ssh) [/usr/bin/ssh] exited with return code [255].
 
 ##### 2026-12-29T020013Z_tpu_look
 === 2026-12-29T02:00:16Z [tpu] STEP: hostname; python3 --version; ls /usr/bin/python3*; which uv; df -h / | tail -1; nproc; free -g | sed -n 2p; ls ~
