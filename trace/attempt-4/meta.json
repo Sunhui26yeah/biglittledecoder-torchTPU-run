@@ -1,0 +1,49 @@
+{
+ "attempt": 4,
+ "type": "full",
+ "sha": "9f2578842e331d427f399170a8aa75a3cde9931b",
+ "branch": "attempt-4",
+ "pr": 15,
+ "start_utc": "2026-12-29T02:17:56Z",
+ "end_utc": "2026-12-29T02:49:41Z",
+ "exit_code": 0,
+ "wall_time_s": 1905.168,
+ "consistency": {
+  "F1 eval_bleu": {
+   "metric": "F1 eval_bleu",
+   "tpu": 38.9081,
+   "gpu": 38.9081,
+   "difference": 0.0,
+   "threshold": "<= 0.12",
+   "pass": true
+  },
+  "F2 eval_gen_len": {
+   "metric": "F2 eval_gen_len",
+   "tpu": 28.7827,
+   "gpu": 28.7827,
+   "difference": "0.0000%",
+   "threshold": "<= 1%",
+   "pass": true
+  },
+  "F3 eval_loss": {
+   "metric": "F3 eval_loss",
+   "tpu": 1.82756,
+   "gpu": 1.82756,
+   "difference": "0.0000%",
+   "threshold": "<= 2%",
+   "pass": true
+  },
+  "F4 eval_samples": {
+   "metric": "F4 eval_samples",
+   "tpu": 888,
+   "gpu": 888,
+   "difference": 0,
+   "threshold": "equal",
+   "pass": true
+  }
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": null,
+ "opened_issue": null
+}
