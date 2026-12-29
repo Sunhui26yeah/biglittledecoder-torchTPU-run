@@ -1,0 +1,97 @@
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+=== 2026-12-29T02:02:20Z [tpu] STEP: download checkpoints, tokenizer, dataset
+/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Error while downloading from https://us.gcp.cdn.hf.co/xet-bridge-us/65c165d272fd754bba1792c6/4611c62a04b4e1b4efc7aca85d4bbd15c299b94d1189fe862c814aa6708e7152?xip=p_xbNQbqs5c&response-content-type=application%2Foctet-stream&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27pytorch_model.bin%3B+filename%3D%22pytorch_model.bin%22%3B&user_id=public&Expires=1798513340&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5nY3AuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjVjMTY1ZDI3MmZkNzU0YmJhMTc5MmM2LzQ2MTFjNjJhMDRiNGUxYjRlZmM3YWNhODVkNGJiZDE1YzI5OWI5NGQxMTg5ZmU4NjJjODE0YWE2NzA4ZTcxNTJcXD94aXA9cF94Yk5RYnFzNWMmcmVzcG9uc2UtY29udGVudC10eXBlPSomWC1YZXQtQ2FzLVVpZD1wdWJsaWMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj0qJnVzZXJfaWQ9cHVibGljIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTg1MTMzNDB9fX1dfQ__&Signature=MEQCIDySmKOOjgS-HmRc%7E1dYuhYxy06XLgRHmC4on7dr5CDIAiBcN6Rnb2rPu5hjkLyqj2OeAl%7E9sUwhZdtKIpFwUWxWGA__&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256: HTTPSConnectionPool(host='us.gcp.cdn.hf.co', port=443): Read timed out.
+Trying to resume download...
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-small-iwslt2017-de-en-bild-aligned/snapshots/eae0f583ff7a4a41d1fa7454fa866b4be63bb340/config.json
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-small-iwslt2017-de-en-bild-aligned/snapshots/eae0f583ff7a4a41d1fa7454fa866b4be63bb340/pytorch_model.bin
+/home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-large-iwslt2017-de-en/snapshots/3ab942ed82e3f107f9b47166ebe5def40d4c6387/config.json
+Traceback (most recent call last):
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/urllib3/connection.py", line 664, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 1478, in getresponse
+    response.begin()
+  File "/usr/lib/python3.12/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1264, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1116, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 519, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='us.gcp.cdn.hf.co', port=443): Read timed out. (read timeout=10)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/huisun/biglittledecoder/repo/src/transformers/utils/hub.py", line 409, in cached_file
+    resolved_file = hf_hub_download(
+                    ^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1221, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1367, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1884, in _download_to_tmp_and_move
+    http_get(
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 459, in http_get
+    r = _request_wrapper(
+        ^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 395, in _request_wrapper
+    response = get_session().request(method=method, url=url, **params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 66, in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: (ReadTimeoutError("HTTPSConnectionPool(host='us.gcp.cdn.hf.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: d597b5d4-28e3-4363-86a3-b4799e200018)')
+=== 2026-12-29T02:03:33Z [tpu] EXIT 1
+1.2G	/home/huisun/biglittledecoder/hf

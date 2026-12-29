@@ -1,0 +1,18 @@
+{
+ "attempt": 0,
+ "type": "setup",
+ "sha": "8aaa4e43cf3b15aa507d1b89dbcfeeebb6b7d732",
+ "branch": "main",
+ "pr": null,
+ "start_utc": "2026-12-29T02:02:16Z",
+ "end_utc": "2026-12-29T02:03:33Z",
+ "exit_code": 1,
+ "wall_time_s": 77,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='us.gcp.cdn.hf.co', port=443): Read timed out. (read timeout=10)",
+ "fixes_issue": null,
+ "opened_issue": [
+  4
+ ]
+}
