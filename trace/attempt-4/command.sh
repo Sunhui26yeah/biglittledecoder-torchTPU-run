@@ -1,4 +1,6 @@
 #!/bin/bash
-# planned command; replaced after the run by the exact one recorded on the VM
+# full run; repository at 9f2578842e331d427f399170a8aa75a3cde9931b; working directory: ~/biglittledecoder/repo/examples/pytorch
+source ~/biglittledecoder/venv/bin/activate
 cd ~/biglittledecoder/repo/examples/pytorch
-python run_bild_translation.py --model bild --small kssteven/mT5-small-iwslt2017-de-en-bild-aligned --large kssteven/mT5-large-iwslt2017-de-en --dataset_name iwslt2017 --source_lang de --target_lang en --dataset_config iwslt2017-de-en --bild_rollback 5.0 --bild_fallback 0.6
+export CUDA_VISIBLE_DEVICES=0 WANDB_DISABLED=true HF_HOME=~/biglittledecoder/hf PYTHONUNBUFFERED=1
+exec python run_bild_translation.py --model bild --small kssteven/mT5-small-iwslt2017-de-en-bild-aligned --large kssteven/mT5-large-iwslt2017-de-en --dataset_name iwslt2017 --source_lang de --target_lang en --dataset_config iwslt2017-de-en --bild_rollback 5.0 --bild_fallback 0.6
