@@ -1,0 +1,77 @@
+{
+ "prices_usd_per_million": {
+  "input": 4,
+  "cache_write": 8,
+  "cache_read": 0.2,
+  "output": 20
+ },
+ "price_basis": "Claude Opus 5.5 list prices, as set in the migration prompt",
+ "models": {
+  "claude-opus-5-6": 46,
+  "claude-haiku-5-5": 3
+ },
+ "total": {
+  "api_calls": 49,
+  "input_tokens": 106,
+  "cache_write_tokens": 274722,
+  "cache_read_tokens": 7918052,
+  "output_tokens": 78926,
+  "cost_usd": 5.36,
+  "wall_minutes": 61.5,
+  "excluded_run_minutes": 37.4,
+  "agent_operation_minutes": 24.2
+ },
+ "phases": {
+  "selection_and_setup": {
+   "start_utc": "2026-12-29T01:52:56Z",
+   "end_utc": "2026-12-29T02:02:16Z",
+   "api_calls": 20,
+   "input_tokens": 42,
+   "cache_write_tokens": 185497,
+   "cache_read_tokens": 1897370,
+   "output_tokens": 34951,
+   "cost_usd": 2.56,
+   "wall_minutes": 9.3,
+   "excluded_run_minutes": 0.0,
+   "agent_operation_minutes": 9.3
+  },
+  "migration": {
+   "start_utc": "2026-12-29T02:02:16Z",
+   "end_utc": "2026-12-29T02:49:41Z",
+   "api_calls": 24,
+   "input_tokens": 52,
+   "cache_write_tokens": 76304,
+   "cache_read_tokens": 4805274,
+   "output_tokens": 34889,
+   "cost_usd": 2.27,
+   "wall_minutes": 47.4,
+   "excluded_run_minutes": 37.4,
+   "agent_operation_minutes": 10.1
+  },
+  "reporting": {
+   "start_utc": "2026-12-29T02:49:41Z",
+   "end_utc": "2026-12-29T02:54:27Z",
+   "api_calls": 5,
+   "input_tokens": 12,
+   "cache_write_tokens": 12921,
+   "cache_read_tokens": 1215408,
+   "output_tokens": 9086,
+   "cost_usd": 0.53,
+   "wall_minutes": 4.8,
+   "excluded_run_minutes": 0.0,
+   "agent_operation_minutes": 4.8
+  }
+ },
+ "excluded_run_intervals_utc": [
+  [
+   "2026-12-29T02:09:13Z",
+   "2026-12-29T02:10:01Z"
+  ],
+  [
+   "2026-12-29T02:13:08Z",
+   "2026-12-29T02:49:41Z"
+  ]
+ ],
+ "waits_for_user": [],
+ "note": "Operation time excludes every training run from launch to end, as the prompt defines it, although the agent did other work during the GPU and TPU full runs. Usage is counted up to the moment the transcript was copied."
+}
