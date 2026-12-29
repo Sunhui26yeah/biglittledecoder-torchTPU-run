@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/huisun/biglittledecoder/repo/examples/pytorch/translation/run_translation.py", line 32, in <module>
+    import transformers
+  File "/home/huisun/biglittledecoder/repo/src/transformers/__init__.py", line 30, in <module>
+    from . import dependency_versions_check
+  File "/home/huisun/biglittledecoder/repo/src/transformers/dependency_versions_check.py", line 41, in <module>
+    require_version_core(deps[pkg])
+  File "/home/huisun/biglittledecoder/repo/src/transformers/utils/versions.py", line 123, in require_version_core
+    return require_version(requirement, hint)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/biglittledecoder/repo/src/transformers/utils/versions.py", line 117, in require_version
+    _compare_versions(op, got_ver, want_ver, requirement, pkg, hint)
+  File "/home/huisun/biglittledecoder/repo/src/transformers/utils/versions.py", line 50, in _compare_versions
+    raise ImportError(
+ImportError: tokenizers>=0.11.1,!=0.11.3,<0.14 is required for a normal functioning of this module, but found tokenizers==0.15.2.
+Try: pip install transformers -U or pip install -e '.[dev]' if you're working with git main

@@ -1,0 +1,19 @@
+{
+ "attempt": 2,
+ "type": "smoke",
+ "sha": "46df33443616f46a59a67f168b310b6852da2852",
+ "branch": "attempt-2",
+ "pr": 9,
+ "start_utc": "2026-12-29T02:09:21Z",
+ "end_utc": "2026-12-29T02:09:22Z",
+ "exit_code": 1,
+ "wall_time_s": 0.896,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "ImportError: tokenizers>=0.11.1,!=0.11.3,<0.14 is required for a normal functioning of this module, but found tokenizers==0.15.2.",
+ "fixes_issue": null,
+ "opened_issue": [
+  10,
+  11
+ ]
+}
