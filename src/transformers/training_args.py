@@ -1456,6 +1456,12 @@ class TrainingArguments:
                 # Sometimes the line in the postinit has not been run before we end up here, so just checking we're not at
                 # the default value.
                 self._n_gpu = torch.cuda.device_count()
+                # TorchTPU registers the TPU as PyTorch's current accelerator (device type "tpu").
+                if device.type == "cpu" and not self.no_cuda and hasattr(torch, "accelerator"):
+                    accelerator = torch.accelerator.current_accelerator()
+                    if accelerator is not None and accelerator.type == "tpu":
+                        device = torch.device("tpu:0")
+                        self._n_gpu = 1
         else:
             # Here, we'll use torch.distributed.
             # Initializes the distributed backend which will take care of synchronizing nodes/GPUs
