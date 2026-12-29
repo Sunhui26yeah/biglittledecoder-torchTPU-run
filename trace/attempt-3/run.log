@@ -1,0 +1,284 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798510473.586536    6695 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798510474.677271    6695 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798510474.678847    6695 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+Using the `WANDB_DISABLED` environment variable is deprecated and will be removed in v5. Use the --report_to flag to control the integrations used for logging result (for instance --report_to none).
+12/29/2026 02:14:35 - WARNING - __main__ - Process rank: -1, device: tpu:0, n_gpu: 1distributed training: False, 16-bits training: False
+12/29/2026 02:14:35 - INFO - __main__ - Training/evaluation parameters Seq2SeqTrainingArguments(
+_n_gpu=1,
+adafactor=False,
+adam_beta1=0.9,
+adam_beta2=0.999,
+adam_epsilon=1e-08,
+auto_find_batch_size=False,
+bf16=False,
+bf16_full_eval=False,
+data_seed=None,
+dataloader_drop_last=False,
+dataloader_num_workers=0,
+dataloader_pin_memory=True,
+ddp_bucket_cap_mb=None,
+ddp_find_unused_parameters=None,
+ddp_timeout=1800,
+debug=[],
+deepspeed=None,
+disable_tqdm=False,
+do_eval=True,
+do_predict=False,
+do_train=False,
+eval_accumulation_steps=None,
+eval_delay=0,
+eval_steps=None,
+evaluation_strategy=IntervalStrategy.EPOCH,
+fp16=False,
+fp16_backend=auto,
+fp16_full_eval=False,
+fp16_opt_level=O1,
+fsdp=[],
+fsdp_min_num_params=0,
+fsdp_transformer_layer_cls_to_wrap=None,
+full_determinism=False,
+generation_max_length=None,
+generation_num_beams=None,
+gradient_accumulation_steps=1,
+gradient_checkpointing=False,
+greater_is_better=True,
+group_by_length=False,
+half_precision_backend=auto,
+hub_model_id=None,
+hub_private_repo=False,
+hub_strategy=HubStrategy.EVERY_SAVE,
+hub_token=<HUB_TOKEN>,
+ignore_data_skip=False,
+include_inputs_for_metrics=False,
+jit_mode_eval=False,
+label_names=None,
+label_smoothing_factor=0.0,
+learning_rate=5e-05,
+length_column_name=length,
+load_best_model_at_end=True,
+local_rank=-1,
+log_level=passive,
+log_level_replica=passive,
+log_on_each_node=True,
+logging_dir=./temp/runs/Dec29_02-14-35_t1v-n-5a2514ba-w-0,
+logging_first_step=False,
+logging_nan_inf_filter=True,
+logging_steps=500,
+logging_strategy=IntervalStrategy.STEPS,
+lr_scheduler_type=SchedulerType.LINEAR,
+max_grad_norm=1.0,
+max_steps=-1,
+metric_for_best_model=bleu,
+mp_parameters=,
+no_cuda=False,
+num_train_epochs=3.0,
+optim=OptimizerNames.ADAMW_HF,
+output_dir=./temp,
+overwrite_output_dir=False,
+past_index=-1,
+per_device_eval_batch_size=1,
+per_device_train_batch_size=8,
+predict_with_generate=True,
+prediction_loss_only=False,
+push_to_hub=False,
+push_to_hub_model_id=None,
+push_to_hub_organization=None,
+push_to_hub_token=<PUSH_TO_HUB_TOKEN>,
+ray_scope=last,
+remove_unused_columns=True,
+report_to=['tensorboard'],
+resume_from_checkpoint=None,
+run_name=./temp,
+save_on_each_node=False,
+save_steps=500,
+save_strategy=IntervalStrategy.EPOCH,
+save_total_limit=5,
+seed=42,
+sharded_ddp=[],
+skip_memory_metrics=True,
+sortish_sampler=False,
+tf32=None,
+torchdynamo=None,
+tpu_metrics_debug=False,
+tpu_num_cores=None,
+use_ipex=False,
+use_legacy_prediction_loop=False,
+use_mps_device=False,
+warmup_ratio=0.0,
+warmup_steps=0,
+weight_decay=0.0,
+xpu_backend=None,
+)
+I0000 00:00:1798510475.155745    6695 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798510475.551838    6695 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/datasets/load.py:2508: FutureWarning: 'use_auth_token' was deprecated in favor of 'token' in version 2.14.0 and will be removed in 3.0.0.
+You can remove this warning by passing 'token=<use_auth_token>' instead.
+  warnings.warn(
+/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/datasets/load.py:1454: FutureWarning: The repository for iwslt2017 contains custom code which must be executed to correctly load the dataset. You can inspect the repository content at https://hf.co/datasets/iwslt2017
+You can avoid this message in future by passing the argument `trust_remote_code=True`.
+Passing `trust_remote_code=True` will be mandatory to load this dataset from the next major release of `datasets`.
+  warnings.warn(
+Loading Dataset Infos from /home/huisun/biglittledecoder/hf/modules/datasets_modules/datasets/iwslt2017/03ce9110373117c6f6687719f49f269486a8cd49dcad2527993a316cd4b6ad49
+12/29/2026 02:14:36 - INFO - datasets.info - Loading Dataset Infos from /home/huisun/biglittledecoder/hf/modules/datasets_modules/datasets/iwslt2017/03ce9110373117c6f6687719f49f269486a8cd49dcad2527993a316cd4b6ad49
+Overwrite dataset info from restored data version if exists.
+12/29/2026 02:14:36 - INFO - datasets.builder - Overwrite dataset info from restored data version if exists.
+Loading Dataset info from /home/huisun/biglittledecoder/hf/datasets/iwslt2017/iwslt2017-de-en/1.0.0/03ce9110373117c6f6687719f49f269486a8cd49dcad2527993a316cd4b6ad49
+12/29/2026 02:14:36 - INFO - datasets.info - Loading Dataset info from /home/huisun/biglittledecoder/hf/datasets/iwslt2017/iwslt2017-de-en/1.0.0/03ce9110373117c6f6687719f49f269486a8cd49dcad2527993a316cd4b6ad49
+Found cached dataset iwslt2017 (/home/huisun/biglittledecoder/hf/datasets/iwslt2017/iwslt2017-de-en/1.0.0/03ce9110373117c6f6687719f49f269486a8cd49dcad2527993a316cd4b6ad49)
+12/29/2026 02:14:36 - INFO - datasets.builder - Found cached dataset iwslt2017 (/home/huisun/biglittledecoder/hf/datasets/iwslt2017/iwslt2017-de-en/1.0.0/03ce9110373117c6f6687719f49f269486a8cd49dcad2527993a316cd4b6ad49)
+Loading Dataset info from /home/huisun/biglittledecoder/hf/datasets/iwslt2017/iwslt2017-de-en/1.0.0/03ce9110373117c6f6687719f49f269486a8cd49dcad2527993a316cd4b6ad49
+12/29/2026 02:14:36 - INFO - datasets.info - Loading Dataset info from /home/huisun/biglittledecoder/hf/datasets/iwslt2017/iwslt2017-de-en/1.0.0/03ce9110373117c6f6687719f49f269486a8cd49dcad2527993a316cd4b6ad49
+/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[INFO|tokenization_utils_base.py:1775] 2026-12-29 02:14:36,594 >> loading file spiece.model from cache at /home/huisun/biglittledecoder/hf/hub/models--google--mt5-small/snapshots/73fb5dbe4756edadc8fbe8c769b0a109493acf7a/spiece.model
+[INFO|tokenization_utils_base.py:1775] 2026-12-29 02:14:36,594 >> loading file added_tokens.json from cache at None
+[INFO|tokenization_utils_base.py:1775] 2026-12-29 02:14:36,594 >> loading file special_tokens_map.json from cache at /home/huisun/biglittledecoder/hf/hub/models--google--mt5-small/snapshots/73fb5dbe4756edadc8fbe8c769b0a109493acf7a/special_tokens_map.json
+[INFO|tokenization_utils_base.py:1775] 2026-12-29 02:14:36,594 >> loading file tokenizer_config.json from cache at /home/huisun/biglittledecoder/hf/hub/models--google--mt5-small/snapshots/73fb5dbe4756edadc8fbe8c769b0a109493acf7a/tokenizer_config.json
+[INFO|configuration_utils.py:654] 2026-12-29 02:14:36,594 >> loading configuration file config.json from cache at /home/huisun/biglittledecoder/hf/hub/models--google--mt5-small/snapshots/73fb5dbe4756edadc8fbe8c769b0a109493acf7a/config.json
+[INFO|configuration_utils.py:706] 2026-12-29 02:14:36,595 >> Model config MT5Config {
+  "_name_or_path": "google/mt5-small",
+  "architectures": [
+    "MT5ForConditionalGeneration"
+  ],
+  "d_ff": 1024,
+  "d_kv": 64,
+  "d_model": 512,
+  "decoder_start_token_id": 0,
+  "dense_act_fn": "gelu_new",
+  "dropout_rate": 0.1,
+  "eos_token_id": 1,
+  "feed_forward_proj": "gated-gelu",
+  "initializer_factor": 1.0,
+  "is_encoder_decoder": true,
+  "is_gated_act": true,
+  "layer_norm_epsilon": 1e-06,
+  "model_type": "mt5",
+  "num_decoder_layers": 8,
+  "num_heads": 6,
+  "num_layers": 8,
+  "pad_token_id": 0,
+  "relative_attention_max_distance": 128,
+  "relative_attention_num_buckets": 32,
+  "tie_word_embeddings": false,
+  "tokenizer_class": "T5Tokenizer",
+  "transformers_version": "4.25.0.dev0",
+  "use_cache": true,
+  "vocab_size": 250112
+}
+
+[INFO|configuration_utils.py:654] 2026-12-29 02:14:36,902 >> loading configuration file config.json from cache at /home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-large-iwslt2017-de-en/snapshots/3ab942ed82e3f107f9b47166ebe5def40d4c6387/config.json
+[INFO|configuration_utils.py:706] 2026-12-29 02:14:36,903 >> Model config MT5Config {
+  "_name_or_path": "kssteven/mT5-large-iwslt2017-de-en",
+  "architectures": [
+    "MT5ForConditionalGeneration"
+  ],
+  "d_ff": 2816,
+  "d_kv": 64,
+  "d_model": 1024,
+  "decoder_start_token_id": 0,
+  "dense_act_fn": "gelu_new",
+  "dropout_rate": 0.1,
+  "eos_token_id": 1,
+  "feed_forward_proj": "gated-gelu",
+  "initializer_factor": 1.0,
+  "is_encoder_decoder": true,
+  "is_gated_act": true,
+  "layer_norm_epsilon": 1e-06,
+  "model_type": "mt5",
+  "num_decoder_layers": 24,
+  "num_heads": 16,
+  "num_layers": 24,
+  "output_past": true,
+  "pad_token_id": 0,
+  "relative_attention_max_distance": 128,
+  "relative_attention_num_buckets": 32,
+  "tie_word_embeddings": false,
+  "tokenizer_class": "T5Tokenizer",
+  "torch_dtype": "float32",
+  "transformers_version": "4.25.0.dev0",
+  "use_cache": true,
+  "vocab_size": 250100
+}
+
+[INFO|configuration_utils.py:654] 2026-12-29 02:14:36,956 >> loading configuration file config.json from cache at /home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-small-iwslt2017-de-en-bild-aligned/snapshots/eae0f583ff7a4a41d1fa7454fa866b4be63bb340/config.json
+[INFO|configuration_utils.py:706] 2026-12-29 02:14:36,957 >> Model config MT5Config {
+  "_name_or_path": "kssteven/mT5-small-iwslt2017-de-en-bild-aligned",
+  "architectures": [
+    "MT5ForConditionalGeneration"
+  ],
+  "d_ff": 1024,
+  "d_kv": 64,
+  "d_model": 512,
+  "decoder_start_token_id": 0,
+  "dense_act_fn": "gelu_new",
+  "dropout_rate": 0.1,
+  "eos_token_id": 1,
+  "feed_forward_proj": "gated-gelu",
+  "initializer_factor": 1.0,
+  "is_encoder_decoder": true,
+  "is_gated_act": true,
+  "layer_norm_epsilon": 1e-06,
+  "model_type": "mt5",
+  "num_decoder_layers": 8,
+  "num_heads": 6,
+  "num_layers": 8,
+  "pad_token_id": 0,
+  "relative_attention_max_distance": 128,
+  "relative_attention_num_buckets": 32,
+  "tie_word_embeddings": false,
+  "tokenizer_class": "T5Tokenizer",
+  "torch_dtype": "float32",
+  "transformers_version": "4.25.0.dev0",
+  "use_cache": true,
+  "vocab_size": 250100
+}
+
+[INFO|modeling_utils.py:2158] 2026-12-29 02:14:36,965 >> loading weights file pytorch_model.bin from cache at /home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-large-iwslt2017-de-en/snapshots/3ab942ed82e3f107f9b47166ebe5def40d4c6387/pytorch_model.bin
+[INFO|modeling_utils.py:2609] 2026-12-29 02:14:45,938 >> All model checkpoint weights were used when initializing MT5ForConditionalGeneration.
+
+[INFO|modeling_utils.py:2617] 2026-12-29 02:14:45,938 >> All the weights of MT5ForConditionalGeneration were initialized from the model checkpoint at kssteven/mT5-large-iwslt2017-de-en.
+If your task is similar to the task the model of the checkpoint was trained on, you can already use MT5ForConditionalGeneration for predictions without further training.
+[INFO|modeling_utils.py:2158] 2026-12-29 02:14:45,945 >> loading weights file pytorch_model.bin from cache at /home/huisun/biglittledecoder/hf/hub/models--kssteven--mT5-small-iwslt2017-de-en-bild-aligned/snapshots/eae0f583ff7a4a41d1fa7454fa866b4be63bb340/pytorch_model.bin
+[INFO|modeling_utils.py:2609] 2026-12-29 02:14:47,843 >> All model checkpoint weights were used when initializing MT5ForConditionalGeneration.
+
+[INFO|modeling_utils.py:2617] 2026-12-29 02:14:47,843 >> All the weights of MT5ForConditionalGeneration were initialized from the model checkpoint at kssteven/mT5-small-iwslt2017-de-en-bild-aligned.
+If your task is similar to the task the model of the checkpoint was trained on, you can already use MT5ForConditionalGeneration for predictions without further training.
+/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/torch/nn/modules/loss.py:48: UserWarning: size_average and reduce args will be deprecated, please use reduction='none' instead.
+  self.reduction: str = _Reduction.legacy_get_string(size_average, reduce)
+Running tokenizer on validation dataset:   0%|          | 0/50 [00:00<?, ? examples/s]Caching processed dataset at /home/huisun/biglittledecoder/hf/datasets/iwslt2017/iwslt2017-de-en/1.0.0/03ce9110373117c6f6687719f49f269486a8cd49dcad2527993a316cd4b6ad49/cache-751d1443c7eb79ed.arrow
+12/29/2026 02:14:47 - INFO - datasets.arrow_dataset - Caching processed dataset at /home/huisun/biglittledecoder/hf/datasets/iwslt2017/iwslt2017-de-en/1.0.0/03ce9110373117c6f6687719f49f269486a8cd49dcad2527993a316cd4b6ad49/cache-751d1443c7eb79ed.arrow
+Running tokenizer on validation dataset: 100%|██████████| 50/50 [00:00<00:00, 2845.33 examples/s]
+Downloading builder script: 0.00B [00:00, ?B/s]Downloading builder script: 8.15kB [00:00, 28.7MB/s]
+12/29/2026 02:14:52 - INFO - __main__ - *** Evaluate ***
+[INFO|trainer.py:2929] 2026-12-29 02:14:52,726 >> ***** Running Evaluation *****
+[INFO|trainer.py:2931] 2026-12-29 02:14:52,726 >>   Num examples = 50
+[INFO|trainer.py:2934] 2026-12-29 02:14:52,726 >>   Batch size = 1
+/home/huisun/biglittledecoder/venv/lib/python3.12/site-packages/torch/nn/modules/linear.py:134: UserWarning: //TorchTpu/Performance// TPU is using HIGHEST precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  return F.linear(input, self.weight, self.bias)
+I0000 00:00:1798510492.742839    6886 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798510492.742860    6886 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+  0%|          | 0/50 [00:00<?, ?it/s]  4%|▍         | 2/50 [00:05<02:10,  2.72s/it]  6%|▌         | 3/50 [00:09<02:29,  3.18s/it]  8%|▊         | 4/50 [00:12<02:19,  3.02s/it] 10%|█         | 5/50 [00:16<02:36,  3.48s/it] 12%|█▏        | 6/50 [00:18<02:08,  2.93s/it] 14%|█▍        | 7/50 [00:22<02:19,  3.24s/it] 16%|█▌        | 8/50 [00:25<02:18,  3.29s/it] 18%|█▊        | 9/50 [00:27<02:02,  2.98s/it] 20%|██        | 10/50 [00:37<03:19,  4.98s/it] 22%|██▏       | 11/50 [00:41<03:09,  4.86s/it] 24%|██▍       | 12/50 [00:45<02:53,  4.57s/it] 26%|██▌       | 13/50 [00:48<02:30,  4.07s/it] 28%|██▊       | 14/50 [00:50<02:03,  3.43s/it] 30%|███       | 15/50 [00:53<01:56,  3.33s/it] 32%|███▏      | 16/50 [00:54<01:28,  2.60s/it] 34%|███▍      | 17/50 [00:55<01:09,  2.12s/it] 36%|███▌      | 18/50 [00:58<01:15,  2.36s/it] 38%|███▊      | 19/50 [01:00<01:13,  2.37s/it] 40%|████      | 20/50 [01:02<01:08,  2.28s/it] 42%|████▏     | 21/50 [01:05<01:10,  2.42s/it] 44%|████▍     | 22/50 [01:07<01:01,  2.21s/it] 46%|████▌     | 23/50 [01:09<00:59,  2.21s/it] 48%|████▊     | 24/50 [01:11<00:58,  2.24s/it] 50%|█████     | 25/50 [01:14<00:59,  2.39s/it] 52%|█████▏    | 26/50 [01:17<00:59,  2.48s/it] 54%|█████▍    | 27/50 [01:18<00:48,  2.10s/it] 56%|█████▌    | 28/50 [01:20<00:44,  2.03s/it] 58%|█████▊    | 29/50 [01:23<00:47,  2.25s/it] 60%|██████    | 30/50 [01:25<00:47,  2.36s/it] 62%|██████▏   | 31/50 [01:27<00:38,  2.01s/it] 64%|██████▍   | 32/50 [01:29<00:35,  1.99s/it] 66%|██████▌   | 33/50 [01:30<00:32,  1.89s/it] 68%|██████▊   | 34/50 [01:32<00:31,  1.97s/it] 70%|███████   | 35/50 [01:33<00:25,  1.69s/it] 72%|███████▏  | 36/50 [01:35<00:21,  1.53s/it] 74%|███████▍  | 37/50 [01:35<00:17,  1.34s/it] 76%|███████▌  | 38/50 [01:37<00:17,  1.42s/it] 78%|███████▊  | 39/50 [01:42<00:27,  2.53s/it] 80%|████████  | 40/50 [01:46<00:29,  2.97s/it] 82%|████████▏ | 41/50 [01:47<00:21,  2.34s/it] 84%|████████▍ | 42/50 [01:48<00:15,  1.93s/it] 86%|████████▌ | 43/50 [01:49<00:11,  1.64s/it] 88%|████████▊ | 44/50 [01:50<00:08,  1.41s/it] 90%|█████████ | 45/50 [01:51<00:06,  1.34s/it] 92%|█████████▏| 46/50 [01:52<00:04,  1.16s/it] 94%|█████████▍| 47/50 [01:56<00:06,  2.20s/it] 96%|█████████▌| 48/50 [01:57<00:03,  1.70s/it] 98%|█████████▊| 49/50 [01:58<00:01,  1.60s/it]100%|██████████| 50/50 [02:00<00:00,  1.49s/it]100%|██████████| 50/50 [02:00<00:00,  2.40s/it]
+***** eval metrics *****
+  eval_bleu               =    46.7075
+  eval_gen_len            =       23.0
+  eval_loss               =     1.5073
+  eval_runtime            = 0:02:15.36
+  eval_samples            =         50
+  eval_samples_per_second =      0.369
+  eval_steps_per_second   =      0.369
+[INFO|modelcard.py:449] 2026-12-29 02:17:08,139 >> Dropping the following result as it does not have all the necessary fields:
+{'task': {'name': 'Translation', 'type': 'translation'}, 'dataset': {'name': 'iwslt2017 iwslt2017-de-en', 'type': 'iwslt2017', 'args': 'iwslt2017-de-en'}}
+e2e: 135.37093925476074
+I0000 00:00:1798510631.384880    6695 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798510631.384917    6695 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=762974
+num_cache_hits=755445 {99.0%}
+num_compilations=7529
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

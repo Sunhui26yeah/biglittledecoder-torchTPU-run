@@ -1,0 +1,9 @@
+{
+    "eval_bleu": 46.7075,
+    "eval_gen_len": 23.0,
+    "eval_loss": 1.5073041915893555,
+    "eval_runtime": 135.3679,
+    "eval_samples": 50,
+    "eval_samples_per_second": 0.369,
+    "eval_steps_per_second": 0.369
+}
