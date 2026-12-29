@@ -1,0 +1,46 @@
+diff --git a/setup.py b/setup.py
+index f714d28..94c9e51 100644
+--- a/setup.py
++++ b/setup.py
+@@ -162,7 +162,7 @@ _deps = [
+     "tf2onnx",
+     "timeout-decorator",
+     "timm",
+-    "tokenizers>=0.11.1,!=0.11.3,<0.14",
++    "tokenizers>=0.11.1,!=0.11.3,<0.16",
+     "torch>=1.7,!=1.12.0,<1.13.0",
+     "torchaudio",
+     "pyctcdecode>=0.4.0",
+diff --git a/src/transformers/dependency_versions_table.py b/src/transformers/dependency_versions_table.py
+index 22a403a..539ccbe 100644
+--- a/src/transformers/dependency_versions_table.py
++++ b/src/transformers/dependency_versions_table.py
+@@ -68,7 +68,7 @@ deps = {
+     "tf2onnx": "tf2onnx",
+     "timeout-decorator": "timeout-decorator",
+     "timm": "timm",
+-    "tokenizers": "tokenizers>=0.11.1,!=0.11.3,<0.14",
++    "tokenizers": "tokenizers>=0.11.1,!=0.11.3,<0.16",
+     "torch": "torch>=1.7,!=1.12.0,<1.13.0",
+     "torchaudio": "torchaudio",
+     "pyctcdecode": "pyctcdecode>=0.4.0",
+diff --git a/src/transformers/training_args.py b/src/transformers/training_args.py
+index fc5ace7..d927dbf 100644
+--- a/src/transformers/training_args.py
++++ b/src/transformers/training_args.py
+@@ -1456,6 +1456,15 @@ class TrainingArguments:
+                 # Sometimes the line in the postinit has not been run before we end up here, so just checking we're not at
+                 # the default value.
+                 self._n_gpu = torch.cuda.device_count()
++                # TorchTPU registers the TPU as PyTorch's current accelerator (device type "tpu").
++                if device.type == "cpu" and not self.no_cuda and hasattr(torch, "accelerator"):
++                    accelerator = torch.accelerator.current_accelerator()
++                    if accelerator is not None and accelerator.type == "tpu":
++                        device = torch.device("tpu:0")
++                        self._n_gpu = 1
++                        # TorchTPU rounds float32 matmul inputs to bfloat16 by default ("medium").
++                        # Use full float32, which is the default on CUDA.
++                        torch.set_float32_matmul_precision("highest")
+         else:
+             # Here, we'll use torch.distributed.
+             # Initializes the distributed backend which will take care of synchronizing nodes/GPUs
